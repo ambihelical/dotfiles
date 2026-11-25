@@ -432,6 +432,10 @@ linux*)
 	if [ "$(which gnome-control-center)" != "" ]; then
 		alias xdg-control-center='XDG_CURRENT_DESKTOP=GNOME gnome-control-center'
 	fi
+    # wsl specifics
+    if [ -n "$WSL_DISTRO_NAME" ]; then
+        export DE=generic
+    fi
 	;;
 
 *)   # Everything else
