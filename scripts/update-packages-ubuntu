@@ -31,12 +31,25 @@ pkgs=(
     vim emacs
 )
 
+flags=""
+
 if [[ -n "$WSL_DISTRO_NAME" ]]; then
+
+# keep wsl leaner
+flags="--no-install-recommends"
 ####
 # WSL packages
 ####
-pkgs+=(
 
+# wsl specific
+pkgs+=(
+    ubuntu-wsl
+    okular qt6-wayland
+)
+
+# these are not installed in wsl, but are normally
+pkgs+=(
+    xdg-utils unzip
 )
 
 else
@@ -66,6 +79,4 @@ fi
 
 
 sudo apt-get update
-sudo apt-get install -y --ignore-missing "${pkgs[@]}"
-
-
+sudo apt-get install -y ${flags} --ignore-missing "${pkgs[@]}"
