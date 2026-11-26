@@ -1,0 +1,34 @@
+#!/bin/bash
+#
+# Setup fonts
+#
+# strict mode
+set -euo pipefail
+
+# in case we need it...
+script_path="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+need_cmd() {
+    command -v "$1" >/dev/null 2>&1 || {
+        echo "Required command not found: $1" >&2
+        exit 1
+    }
+}
+# Preconditions
+need_cmd curl
+
+
+# make fonts dir not present
+
+fonts=~/.local/share/fonts
+mkdir -p $fonts
+
+w='{Regular,Italic,Light,LightItalic,ExtraLight,ExtraLightItalic,Medium,MediumItalic,SemiBold,SemiBoldItalic,Bold,BoldItalic,ExtraBold,ExtraBoldItalic}'
+base=https://raw.githubusercontent.com/googlefonts
+
+curl -fsSL --create-dirs -o "$fonts/AtkinsonHyperlegibleNext-#1.ttf" \
+     "$base/atkinson-hyperlegible-next/main/fonts/ttf/AtkinsonHyperlegibleNext-$w.ttf"
+curl -fsSL --create-dirs -o "$fonts/AtkinsonHyperlegibleMono-#1.ttf" \
+     "$base/atkinson-hyperlegible-next-mono/main/fonts/ttf/AtkinsonHyperlegibleMono-$w.ttf"
+
+fc-cache -f ~/.local/share/fonts
