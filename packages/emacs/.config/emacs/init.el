@@ -530,6 +530,9 @@
   (defun me:filter-tab-line-buffers ( bufs )
     (seq-take (seq-reverse bufs) 9))
   (advice-add #'tab-line-tabs-window-buffers :filter-return #'me:filter-tab-line-buffers)
+  ;; Emacs 30 defaults to tab-line-tabs-fixed-window-buffers, which keeps
+  ;; a stable tab order and so undoes the MRU ordering above
+  (setq tab-line-tabs-function #'tab-line-tabs-window-buffers)
   (setq tab-line-tab-name-function #'me:tab-name)
   (setq tab-line-exclude-modes `( ,@tab-line-exclude-modes evil-command-window-mode ))
   (global-tab-line-mode t)
