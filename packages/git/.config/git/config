@@ -51,6 +51,8 @@
 [gc]
 	pruneexpire = 90 days
 	auto = 0
+[init]
+	defaultBranch = main
 [clean]
 	requireForce = true
 [core]
