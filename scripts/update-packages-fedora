@@ -19,6 +19,7 @@ need_cmd() {
 # Preconditions
 need_cmd sudo
 need_cmd dnf
+need_cmd xdg-mime
 
 # Pre-authenticate sudo once
 sudo -v
@@ -85,4 +86,5 @@ pkgs+=(
 
 sudo dnf install "${pkgs[@]}"
 
-
+# use okular for pdf viewing
+xdg-mime default org.kde.okular.desktop application/pdf
