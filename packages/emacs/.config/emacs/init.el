@@ -1343,14 +1343,21 @@
 
 (use-package rustic
   :hook ( rustic-mode . me:rustic-mode-config )
-  :init
-  (add-hook 'rustic-before-compilation-hook #'me:before-compilation-hook)
+  :bind
+  ("<f5> b" . rustic-cargo-build)
+  ("<f5> c" . rustic-cargo-check)
+  ("<f5> t" . rustic-cargo-test)
+  ("<f5> r" . rustic-cargo-run)
+  ("<f5> f" . rustic-cargo-fmt)
+  ("<f5> l" . rustic-cargo-clippy)
+  ;;  :init
+  ;;  (add-hook 'rustic-before-compilation-hook #'me:before-compilation-hook)
   :config
   (defun me:rustic-mode-config ()
     (setq-local buffer-save-without-query t))
-  (defun me:before-compilation-hook (&optional junk)
-    (eldoc-box-quit-frame)
-    t)
+  ;;  (defun me:before-compilation-hook (&optional junk)
+  ;;    (eldoc-box-quit-frame)
+  ;;  t)
   :custom
   (rustic-lsp-client 'eglot)
   (rustic-lsp-server 'rust-analyzer)
