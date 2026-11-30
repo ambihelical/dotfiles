@@ -1,0 +1,57 @@
+#!/bin/bash
+#
+# Download and optionally install emacs
+# strict mode
+set -euo pipefail
+
+need_cmd() {
+    command -v "$1" >/dev/null 2>&1 || {
+        echo "Required command not found: $1" >&2
+        exit 1
+    }
+}
+# Preconditions
+need_cmd sudo
+need_cmd curl
+need_cmd tar
+need_cmd make
+
+do_install=0
+if [[ $# > 0 && "$1" == "install" ]]; then
+    echo "Install option selected"
+    sudo -v
+    do_install=1
+fi
+
+version=31.1
+tarfile=emacs.tar.xz
+srcfile="https://ftp.gnu.org/gnu/emacs/emacs-${version}.tar.xz"
+
+if [ ! -e $tarfile ]; then
+    curl -o $tarfile $srcfile
+    if [ ! -e $tarfile ]; then
+        echo "Failed to download $srcfile"
+        exit -1
+    fi
+fi
+if [ ! -e emacs-${version} ]; then
+    tar xf $tarfile
+    if [ ! -d emacs-${version} ]; then
+        echo "Failed to extract emacs"
+        exit -1
+    fi
+fi
+cd emacs-${version}
+./configure --quiet --with-native-compilation=aot --with-mailutils --with-imagemagick --enable-link-time-optimization
+make --silent
+
+if [[ $do_install ]]; then
+    sudo make --silent install
+    cd ..
+    if type emacs > /dev/null 2>&1; then
+        rm -rf emacs-${version}
+        rm -f $tarfile
+    else
+        echo "Problem making emacs, leaving emacs-${version}/ and $tarfile"
+    fi
+fi
