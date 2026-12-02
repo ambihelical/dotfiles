@@ -202,9 +202,12 @@ xtitle() {
     echo -e "\033]1;$@\007\033]2;$@\007\c"
 }
 
+# set_title: "dir command" (for PS0, while a command runs)
+# set_title idle: just "dir" (for the prompt, between commands)
 set_title() {
 	local pwd=$(tilde $PWD)
-	local wat=$(history|tail -1|awk '{s=""; for (i=3;i<=NF;i++) s = s $i " "; print s}')
+	local wat=""
+	[ "$1" != "idle" ] && wat=$(history|tail -1|awk '{s=""; for (i=3;i<=NF;i++) s = s $i " "; print s}')
 	local conn=""
 	if [  "$SSH_CONNECTION" != "" ]; then
 		conn="[${USER}@$(hostname)] "
@@ -369,7 +372,9 @@ fi
 if [[ "$TERM" != "dumb" ]]; then
     if type starship > /dev/null 2>&1;  then
         eval "$(starship init bash)"
-        starship_precmd_user_func="set_title"
+        idle_title() { set_title idle; }
+        starship_precmd_user_func="idle_title"
+        [[ "$PS0" == *'$(set_title)'* ]] || PS0+='$(set_title)'
     else
         # set prompt command. First see if it has already been set in case
         # we have sourced ~/.bashrc again, in which case it is better to
