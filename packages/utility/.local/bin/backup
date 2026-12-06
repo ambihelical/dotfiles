@@ -10,7 +10,7 @@ set -euo pipefail
 
 # flags for repos (exact mirror)
 # exclude rust target directories
-GFLAGS="--archive --verbose --delete --exclude target/ --exclude doc/out/  --exclude dotfiles/"
+GFLAGS="--archive --verbose --delete --exclude target/ --exclude doc/out/  --exclude dotfiles/ --exclude play/"
 
 # flags for plain files
 PFLAGS="--archive --verbose"
