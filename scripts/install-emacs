@@ -16,11 +16,12 @@ need_cmd curl
 need_cmd tar
 need_cmd make
 
-do_install=0
-if [[ $# > 0 && "$1" == "install" ]]; then
-    echo "Install option selected"
+do_install=1
+if [[ $# > 0 && "$1" == "local" ]]; then
+    echo "local option selected (no install step)"
+    do_install=0
+else
     sudo -v
-    do_install=1
 fi
 
 version=31.1
@@ -42,10 +43,10 @@ if [ ! -e emacs-${version} ]; then
     fi
 fi
 cd emacs-${version}
-./configure --quiet --with-native-compilation=aot --with-mailutils --with-imagemagick --enable-link-time-optimization
+./configure --quiet --with-native-compilation=aot --with-mailutils --with-imagemagick --enable-link-time-optimization --with-pgtk
 make --silent
 
-if [[ $do_install ]]; then
+if [[ $do_install -eq 1 ]]; then
     sudo make --silent install
     cd ..
     if type emacs > /dev/null 2>&1; then
