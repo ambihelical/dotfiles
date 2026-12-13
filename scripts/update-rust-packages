@@ -35,6 +35,8 @@ if [ ! -f ${XDG_DATA_HOME}/bash-completion/completions/rustup ]; then
 
 fi
 
+rustup component add rust-analyzer rust-src
+
 pkgs=(
     cargo-audit
     cargo-geiger
