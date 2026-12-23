@@ -1350,6 +1350,7 @@
   ("<f5> r" . rustic-cargo-run)
   ("<f5> f" . rustic-cargo-fmt)
   ("<f5> l" . rustic-cargo-clippy)
+  ("<f5> n" . rustic-cargo-clean)
   ;;  :init
   ;;  (add-hook 'rustic-before-compilation-hook #'me:before-compilation-hook)
   :config
@@ -1359,6 +1360,7 @@
   ;;    (eldoc-box-quit-frame)
   ;;  t)
   :custom
+  (rustic-compile-directory-method 'rustic-buffer-workspace)
   (rustic-lsp-client 'eglot)
   (rustic-lsp-server 'rust-analyzer)
   (rustic-compile-backtrace 1)      ; sets RUST_BACKTRACE=1
