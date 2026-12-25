@@ -40,7 +40,6 @@ rustup component add rust-analyzer rust-src
 pkgs=(
     cargo-audit
     cargo-geiger
-    cargo-outdated
     cargo-supply-chain
     rust-script
     sccache

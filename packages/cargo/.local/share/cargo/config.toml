@@ -1,0 +1,2 @@
+[alias]
+outdated = "update --dry-run --verbose"
