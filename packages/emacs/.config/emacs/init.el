@@ -102,10 +102,10 @@
   (use-dialog-box nil)                                    ; never want dialog box for questions
   (use-short-answers t)                                   ; use y/n
   (save-some-buffers-default-predicate 'save-some-buffers-root)  ; same only project files
-  (scroll-margin 5)                                       ; show some lines around cursor when possible
-  (scroll-conservatively 101)                             ; only scroll enough to bring cursor to view
-  (scroll-down-aggressively 0.01)                         ; don't jump when scrolling down
-  (scroll-up-aggressively 0.01)                           ; don't jump when scrolling up
+  (scroll-margin 10)                                       ; show some lines around cursor when possible
+  (scroll-conservatively 0 )                              ; recenter point to bring on screen
+  (scroll-down-aggressively 0.0)                          ; scroll by this percentage of screen to maintain view
+  (scroll-up-aggressively 0.0)                            ; scroll by this percentage of screen to maintain view
   (scalable-fonts-allowed t)                              ; allow any scalable font
   (sentence-end-double-space nil)                         ; sentences end with one space
   (x-gtk-use-system-tooltips nil)                        ; allow tooltip theming
